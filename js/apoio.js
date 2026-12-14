@@ -104,3 +104,15 @@ const ICONE_TIPO = {
   // ostensório
   "Adoração": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3"/><path d="M12 2v1.5M12 13.5V15M5.5 8.5H7M17 8.5h1.5M7.4 3.9l1.1 1.1M15.5 12l1.1 1.1M16.6 3.9 15.5 5M8.5 12l-1.1 1.1M12 15v4M9 19.5h6M8 21.5h8"/></svg>'
 };
+
+// Observação do horário. "Missa ou Celebração da Palavra" ganha destaque e uma explicação,
+// para a pessoa saber que naquele horário pode não haver missa.
+function textoDaObs(obs) {
+  if (obs === "Missa dos enfermos") {
+    return '<span class="aviso-palavra"><strong>Missa dos enfermos</strong>' +
+      "<span>Com oração especial pelos doentes.</span></span>";
+  }
+  if (obs !== "Pode ser missa ou celebração da Palavra") return escapar(obs);
+  return '<span class="aviso-palavra"><strong>Pode não ter missa</strong>' +
+    "<span>Às vezes é Celebração da Palavra.</span></span>";
+}

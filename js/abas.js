@@ -11,6 +11,9 @@ document.getElementById("conteudo").addEventListener("click", e => {
   if (e.target.closest(".link-igreja")) posicaoLista = window.scrollY;
 });
 
+const TELAS = MOSTRAR_EXTRAS ? ["missas", "confissoes", "adoracoes", "igrejas", "eventos"] : ["missas", "igrejas"];
+document.querySelectorAll(".aba").forEach(a => { a.hidden = !TELAS.includes(a.dataset.tela); });
+
 function abrirTela() {
   let tela = location.hash.replace("#", "");
 
@@ -21,7 +24,9 @@ function abrirTela() {
     seletor.value = linkIgreja[1];
     mostrarIgreja();
   }
-  if (!["missas", "confissoes", "adoracoes", "igrejas", "eventos"].includes(tela)) tela = "missas";
+  if (!TELAS.includes(tela)) tela = "missas";
+
+  if (tela === "igrejas") mostrarLinkDaIgreja();
 
   document.querySelectorAll(".aba").forEach(a => {
     if (a.dataset.tela === tela) a.setAttribute("aria-current", "page");
@@ -62,6 +67,12 @@ setInterval(() => {
 }, 60 * 1000);
 
 document.getElementById("fachada-rodape").innerHTML = FACHADA;
+
+// Botão "Avisar um erro": só aparece quando o link do formulário está em dados.js
+if (LINK_FORMULARIO.startsWith("https://")) {
+  document.getElementById("link-erro").href = LINK_FORMULARIO;
+  document.getElementById("avisar-erro").hidden = false;
+}
 
 mostrarIgreja();
 mostrarEventos();

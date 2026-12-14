@@ -62,7 +62,7 @@ button, select { font: inherit; color: inherit; }
   color: var(--faixa-texto);
   border-bottom: 4px solid var(--dourado);
 }
-/* Rosácea (janela redonda de vitral) no canto do topo, bem suave */
+/* Cruz com raios no canto do topo, bem suave */
 .rosacea {
   position: absolute;
   top: -3.5rem;
@@ -76,6 +76,7 @@ button, select { font: inherit; color: inherit; }
 }
 .topo-dentro,
 .abas { position: relative; }   /* ficam por cima da rosácea */
+.aba[hidden] { display: none; }
 /* Topo baixo no celular, para os horários aparecerem logo na primeira tela */
 .topo-dentro {
   max-width: 40rem;
@@ -627,6 +628,7 @@ main:focus { outline: none; }
     padding-top: 0.5rem;
   }
   .dias { grid-template-columns: repeat(4, 1fr); }
+  .dias button:first-child { grid-column: span 2; }   /* "Hoje" mais largo: 2 linhas sem buraco */
   .periodos { grid-template-columns: repeat(2, 1fr); }
   .resultado .titulo-lista { margin-top: 1.4rem; }
 
@@ -657,6 +659,7 @@ main:focus { outline: none; }
     gap: 2rem;
   }
   .ficha-horarios .semana-titulo { margin-top: 0; }
+  .bloco-tipo:only-child { grid-column: 1 / -1; max-width: 32rem; }
   .semana-dia { grid-template-columns: 5.5rem 1fr; }
 
   /* Eventos: dois por linha, cartaz ao lado do texto */
@@ -678,3 +681,95 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Igrejas: três botões para escolher como procurar */
+/* flex: se um botão descer de linha, ele ocupa a largura toda */
+.periodos.modos { display: flex; flex-wrap: wrap; max-width: 28rem; }
+.periodos.modos button { flex: 1 1 7em; }
+
+/* "do mês" menor, embaixo do dia */
+.semana-dia dt small { display: block; font-weight: 400; font-size: 0.85em; }
+
+/* Missas que não são de toda semana: linha toda em vinho e aviso escrito.
+   Usa o vinho do site (as variáveis já cuidam do modo escuro). */
+.semana-dia.nao-semanal {
+  background: var(--vinho);
+  color: var(--sobre-cor);
+  border-bottom-color: var(--fundo, #fff);
+  border-radius: 4px;
+  padding-inline: 0.8rem;
+}
+.semana-dia.nao-semanal * { color: inherit; }
+.selo-mes {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  background: var(--vinho);
+  color: var(--sobre-cor);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+/* Dentro da linha vinho, o aviso fica ao contrário para aparecer */
+.semana-dia.nao-semanal dd .selo-mes {
+  align-self: flex-start;
+  background: var(--sobre-cor);
+  color: var(--vinho);
+}
+
+/* Número do dia do mês nos botões */
+.dias button .num-dia { display: block; font-size: 1.25em; line-height: 1.2; }
+
+/* Selo "HOJE" preso na beirada de cima do botão: não muda o tamanho dele */
+.dias { padding-top: 0.6rem; }
+.dias button:first-child { position: relative; border-color: var(--vinho); }
+.dias .selo-hoje {
+  position: absolute; top: -0.65rem; left: 50%; transform: translateX(-50%);
+  padding: 0 0.3rem; border-radius: 3px;
+  background: var(--dourado); color: #2a1408;
+  font-size: 0.7rem; font-weight: 700; line-height: 1.5;
+}
+
+/* Aviso de erro no rodapé */
+.avisar-erro { margin-bottom: 1.5rem; }
+.avisar-erro .botao-link { display: inline-flex; margin-top: 0.4rem; }
+
+/* Mapa pequeno na tela da igreja */
+.mini-mapa { margin: 0.8rem 0; max-width: 32rem; }
+.mapa-area {
+  position: relative; overflow: hidden; height: 12rem;
+  border: 1px solid var(--linha); border-radius: 6px; background: var(--papel-escuro);
+}
+.mapa-area img { position: absolute; width: 256px; height: 256px; max-width: none; }
+.marcador {
+  position: absolute; left: 50%; top: 50%;
+  width: 1.6rem; height: 1.6rem;
+  background: #7b1e2b; border: 3px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: translate(-50%, -120%) rotate(-45deg);
+  box-shadow: 0 1px 4px rgba(0,0,0,.45);
+}
+.mini-mapa figcaption { font-size: 0.75rem; color: var(--tinta-suave); text-align: right; }
+
+/* Aviso de informação que ainda falta */
+.em-construcao {
+  margin: 0.8rem 0; padding: 0.7rem 0.9rem; max-width: 32rem;
+  border: 2px dashed var(--ouro); border-radius: 6px;
+  background: var(--ouro-claro);
+}
+
+.em-construcao .botao-link { display: inline-flex; margin-top: 0.6rem; background: var(--cartao); }
+
+/* Horário que pode ser missa ou Celebração da Palavra */
+.aviso-palavra {
+  display: block; margin: 0.35rem 0; padding: 0.45rem 0.7rem; max-width: 26rem;
+  border-left: 6px solid var(--ouro); border-radius: 3px;
+  background: var(--ouro-claro); color: var(--tinta);
+  font-size: 1rem; font-weight: 400;
+}
+.aviso-palavra strong { display: block; }
+.aviso-palavra span { display: block; font-size: 0.9rem; }
+
+/* dentro da linha vermelha o quadro continua com letra escura */
+.semana-dia.nao-semanal .aviso-palavra,
+.semana-dia.nao-semanal .aviso-palavra * { color: var(--tinta); }

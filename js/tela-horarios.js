@@ -16,8 +16,9 @@ for (let i = 0; i < 7; i++) {
   const b = document.createElement("button");
   b.dataset.dia = dia;
   b.setAttribute("aria-pressed", dia === diaEscolhido);
-  b.innerHTML = CURTOS[dia] + (i === 0 ? '<span class="eh-hoje">hoje</span>' : "");
-  b.setAttribute("aria-label", NOMES_DIAS[dia] + (i === 0 ? ", hoje" : ""));
+  const data = dataDoDia(dia);
+  b.innerHTML = CURTOS[dia] + '<span class="num-dia">' + data.getDate() + "</span>" + (i === 0 ? '<span class="selo-hoje">HOJE</span>' : "");
+  b.setAttribute("aria-label", NOMES_DIAS[dia] + ", " + dataCurta(data) + (i === 0 ? ", hoje" : ""));
   caixaDias.appendChild(b);
 }
 
@@ -71,7 +72,7 @@ function mostrarHorarios() {
   // Título da lista
   const nomePeriodo = { todos: "", manha: " de manhã", tarde: " à tarde", noite: " à noite" }[periodoEscolhido];
   const nomeDia = diaEscolhido === hojeDia ? "hoje" : (diaEscolhido === 0 || diaEscolhido === 6 ? "no " : "na ") + NOMES_DIAS_LONGOS[diaEscolhido];
-  document.getElementById("titulo-lista").textContent = PLURAL[tipoEscolhido] + " " + nomeDia + nomePeriodo;
+  document.getElementById("titulo-lista").textContent = PLURAL[tipoEscolhido] + " " + nomeDia + ", " + dataCurta(dataEscolhida) + nomePeriodo;
   document.getElementById("icone-tipo").innerHTML = ICONE_TIPO[tipoEscolhido];
 
   // Descobre qual é a próxima (só quando o dia é hoje)
@@ -105,12 +106,13 @@ function mostrarHorarios() {
       // Só mostra o tipo quando não é missa (confissão, adoração)
       let marcas = "";
       if (h === proxima) marcas += '<span class="marca proxima">Próxima</span>';
+      if (h.semanas || h.diaDoMes) marcas += '<span class="selo-mes">Não é toda semana</span>';
       if (h.aviso) marcas += '<span class="marca ' + h.aviso.aviso + '">' + nomesAviso[h.aviso.aviso] + "</span>";
 
       let notas = "";
       if (h.aviso) notas += '<p class="nota">' + escapar(h.aviso.texto) + "</p>";
       if (h.horaNormal) notas += '<p class="nota">O horário normal é às ' + horaBonita(h.horaNormal) + ".</p>";
-      if (h.obs) notas += '<p class="nota">' + escapar(h.obs) + "</p>";
+      if (h.obs) notas += '<p class="nota">' + textoDaObs(h.obs) + "</p>";
 
       linhas +=
         '<li class="linha-igreja' + (cancelada ? " cancelada" : "") + '">' +
