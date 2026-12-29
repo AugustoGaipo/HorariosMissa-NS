@@ -153,20 +153,26 @@ function mostrarIgreja() {
       const linha = (quando, lista) => {
         lista.sort((a, b) => emMinutos(a.hora) - emMinutos(b.hora));
         // Quem não é de toda semana ganha destaque, para ninguém ir no dia errado
-        const doMesSo = lista.every(h => h.semanas || h.diaDoMes);
+        const doMesSo = lista.every(h => h.semanas || h.diaDoMes || h.dataIncerta);
         html += '<div class="semana-dia' + (doMesSo ? " nao-semanal" : "") + '"><dt>' + quando + "</dt><dd>";
         if (doMesSo) html += '<span class="selo-mes">Não é toda semana</span>';
         lista.forEach(h => {
           html += '<span class="linha-hora"><strong>' + horaBonita(h.hora) + "</strong>" + (h.obs ? (textoDaObs(h.obs).startsWith("<span") ? "" : " · ") + textoDaObs(h.obs) : "") + "</span>";
         });
+        // Missa de data incerta: avisa para confirmar antes de ir
+        if (lista.some(h => h.dataIncerta)) {
+          html += '<span class="aviso-palavra"><strong>Não sabemos qual domingo</strong><span>É uma vez por mês, sem data fixa. Confirme com a paróquia antes de ir.</span></span>';
+        }
         html += "</dd></div>";
       };
       for (let i = 0; i < 7; i++) {
         const dia = (hojeDia + i) % 7;
         const doDia = doTipo.filter(h => h.dia === dia);
         // Primeiro os de toda semana; depois, separados, os que são só em algumas semanas do mês
-        const todaSemana = doDia.filter(h => !h.semanas);
+        const todaSemana = doDia.filter(h => !h.semanas && !h.dataIncerta);
         if (todaSemana.length) linha(NOMES_DIAS[dia], todaSemana);
+        const incerta = doDia.filter(h => h.dataIncerta);
+        if (incerta.length) linha("Um " + NOMES_DIAS[dia].toLowerCase() + "<small>por mês</small>", incerta);
         [...new Set(doDia.filter(h => h.semanas).map(textoSemanas))].forEach(semanas => {
           linha(semanas.replace(" do mês", "") + " " + NOMES_DIAS[dia] + "<small>do mês</small>",
             doDia.filter(h => h.semanas && textoSemanas(h) === semanas));

@@ -47,7 +47,8 @@ function mostrarHorarios() {
   // Junta os horários fixos do dia + missas extras da semana
   const dataEscolhida = dataDoDia(diaEscolhido);
   let itens = horarios
-    .filter(h => aconteceEm(h, dataEscolhida) && igrejaPorId(h.igreja).situacao === "aberta")
+    // (missa de data incerta, como a de Ripas, só aparece na tela da igreja)
+    .filter(h => !h.dataIncerta && aconteceEm(h, dataEscolhida) && igrejaPorId(h.igreja).situacao === "aberta")
     .map(h => {
       const aviso = avisos.find(a => a.igreja === h.igreja && a.dia === h.dia && a.hora === h.hora);
       // Horário especial: nesta semana a celebração muda de hora

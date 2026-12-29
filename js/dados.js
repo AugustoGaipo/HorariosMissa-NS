@@ -44,7 +44,7 @@ const igrejas = [
   {"id": 11, "nome": "São Galvão", "paroquia": "São Sebastião", "endereco": "", "bairro": "Morada do Sol", "telefone": "(37) 3226-1236", "mapa": "https://www.google.com/maps/search/?api=1&query=São+Galvão+Bairro+Morada+do+Sol+Nova+Serrana+MG", "situacao": "aberta"},
   {"id": 12, "nome": "Santa Luzia", "paroquia": "São Sebastião", "endereco": "", "bairro": "Barretos", "telefone": "(37) 3226-1236", "mapa": "https://www.google.com/maps/search/?api=1&query=Comunidade+santa+Luzia+de+Barretos%2C+Barretos%2C+Nova+Serrana+MG", "situacao": "aberta", "ponto": [-19.9174638, -44.9637434]},
   {"id": 13, "nome": "Nossa Senhora do Rosário", "paroquia": "São Sebastião", "endereco": "", "bairro": "Capão", "telefone": "(37) 3226-1236", "mapa": "https://www.google.com/maps/search/?api=1&query=Nossa+Senhora+do+Rosário+Capão+Nova+Serrana+MG", "situacao": "aberta"},
-  {"id": 14, "nome": "Imaculada Conceição", "paroquia": "São Sebastião", "endereco": "", "bairro": "Ripas", "recado": "Missa um domingo por mês. Ligue para a paróquia para saber qual.", "telefone": "(37) 3226-1236", "mapa": "https://www.google.com/maps/search/?api=1&query=Imaculada+Conceição+Ripas+(zona+rural)+Nova+Serrana+MG", "situacao": "aberta"},
+  {"id": 14, "nome": "Imaculada Conceição", "paroquia": "São Sebastião", "endereco": "Rua José Faustino", "bairro": "Ripas", "recado": "Missa um domingo por mês. Ligue para a paróquia para saber qual.", "telefone": "(37) 3226-1236", "mapa": "https://www.google.com/maps/search/?api=1&query=Rua+Jos%C3%A9+Faustino%2C+Ripas%2C+Nova+Serrana+MG", "situacao": "aberta", "ponto": [-19.9154704, -44.9177287]},
   {"id": 15, "nome": "Nossa Senhora de Fátima", "paroquia": "São Sebastião", "endereco": "", "bairro": "Nova Serrana", "telefone": "(37) 3226-1236", "mapa": "https://www.google.com/maps/search/?api=1&query=Nossa+Senhora+de+Fátima+Nova+Serrana+Nova+Serrana+MG", "situacao": "aberta", "incompleta": "Informação incompleta: ainda não sabemos o bairro nem o endereço."},
   {"id": 16, "nome": "São Francisco de Assis", "paroquia": "São Sebastião", "endereco": "", "bairro": "Fazenda Paraná", "telefone": "(37) 3226-1236", "mapa": "https://www.google.com/maps/search/?api=1&query=São+Francisco+de+Assis+Fazenda+Paraná+(zona+rural)+Nova+Serrana+MG", "situacao": "aberta"},
   {"id": 17, "nome": "Santa Rita de Cássia", "paroquia": "São Sebastião", "endereco": "", "bairro": "Barretinho", "telefone": "(37) 3226-1236", "mapa": "https://www.google.com/maps/search/?api=1&query=Santa+Rita+de+Cássia+Barretinho+(zona+rural)+Nova+Serrana+MG", "situacao": "aberta"},
@@ -96,6 +96,8 @@ const horarios = [
   {"igreja": 11, "tipo": "Missa", "dia": 5, "semanas": [1], "hora": "19:30"},
   {"igreja": 12, "tipo": "Missa", "dia": 4, "semanas": [2], "hora": "19:30"},
   {"igreja": 13, "tipo": "Missa", "dia": 0, "semanas": [1], "hora": "08:30"},
+  // Ripas: uma vez por mês, sem data fixa. Aparece só na tela de Missas, em todo domingo, com aviso.
+  {"igreja": 14, "tipo": "Missa", "dia": 0, "hora": "09:30", "dataIncerta": true},
   {"igreja": 15, "tipo": "Missa", "dia": 0, "hora": "09:00", "obs": "Pode ser missa ou celebração da Palavra"},
   {"igreja": 16, "tipo": "Missa", "dia": 5, "semanas": [2], "hora": "19:30"},
   {"igreja": 17, "tipo": "Missa", "dia": 4, "semanas": [2], "hora": "19:30"},
