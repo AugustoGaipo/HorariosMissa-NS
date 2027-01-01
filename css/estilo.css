@@ -340,7 +340,8 @@ a:focus-visible {
 .marca.tipo { color: var(--tinta-suave); }
 .marca.cancelada { color: var(--sobre-cor); background: var(--vinho); border-color: var(--vinho); }
 .marca.especial,
-.marca.extra { color: var(--ouro); background: var(--ouro-claro); }
+.marca.extra,
+.marca.confirmada { color: var(--ouro); background: var(--ouro-claro); }
 .marca.proxima { color: var(--sobre-cor); background: var(--verde); border-color: var(--verde); }
 
 .nota {
