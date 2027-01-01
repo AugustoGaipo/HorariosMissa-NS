@@ -147,8 +147,15 @@ const horarios = [
 
 // Confissões e adorações: ainda sem horário fixo publicado pelas paróquias.
 
-// Avisos desta semana (missa cancelada, horário especial, missa extra).
-const avisos = [];
+// Avisos (missa cancelada, horário especial, missa extra, confirmada).
+// Use "data": "AAAA-MM-DD" para valer só naquele dia (ex.: feriado).
+// Depois que a data passa, o aviso some sozinho do site.
+// Sem "data", o aviso vale toda semana no "dia" indicado.
+const avisos = [
+  // Ano Novo 2027, Matriz São Sebastião (confirmado pela paróquia no WhatsApp)
+  {"igreja": 1, "tipo": "Missa", "data": "2027-01-01", "hora": "09:30", "aviso": "extra", "texto": "Missa de Ano Novo (Santa Maria, Mãe de Deus)."},
+  {"igreja": 1, "tipo": "Missa", "data": "2027-01-01", "hora": "19:00", "aviso": "confirmada", "texto": "Missa de Ano Novo, confirmada pela paróquia."},
+];
 
 function diasAPartirDeHoje(n) {
   const d = new Date();

@@ -50,6 +50,14 @@ function dataCurta(d) {
 function dataDoDia(dia) {
   return diasAPartirDeHoje((dia - hojeDia + 7) % 7);
 }
+// Data no formato "AAAA-MM-DD", para comparar com o campo "data" dos avisos
+function dataISO(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+// Vê se um aviso vale nesta data (aviso com data fixa, ou toda semana no dia)
+function avisoValeEm(a, data) {
+  return a.data ? a.data === dataISO(data) : a.dia === data.getDay();
+}
 // Vê se o horário acontece nesta data (cuida do "1ª sexta do mês" e do "todo dia 19")
 function aconteceEm(h, data) {
   if (h.diaDoMes) return data.getDate() === h.diaDoMes;

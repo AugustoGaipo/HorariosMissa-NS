@@ -50,7 +50,7 @@ function mostrarHorarios() {
     // (missa de data incerta, como a de Ripas, só aparece na tela da igreja)
     .filter(h => !h.dataIncerta && aconteceEm(h, dataEscolhida) && igrejaPorId(h.igreja).situacao === "aberta")
     .map(h => {
-      const aviso = avisos.find(a => a.igreja === h.igreja && a.dia === h.dia && a.hora === h.hora);
+      const aviso = avisos.find(a => a.igreja === h.igreja && a.hora === h.hora && a.aviso !== "extra" && avisoValeEm(a, dataEscolhida));
       // Horário especial: nesta semana a celebração muda de hora
       if (aviso && aviso.aviso === "especial" && aviso.novaHora) {
         return { ...h, hora: aviso.novaHora, horaNormal: h.hora, aviso: aviso };
@@ -59,8 +59,8 @@ function mostrarHorarios() {
     });
 
   avisos
-    .filter(a => a.aviso === "extra" && a.dia === diaEscolhido)
-    .forEach(a => itens.push({ igreja: a.igreja, dia: a.dia, hora: a.hora, tipo: a.tipo, aviso: a }));
+    .filter(a => a.aviso === "extra" && avisoValeEm(a, dataEscolhida))
+    .forEach(a => itens.push({ igreja: a.igreja, dia: diaEscolhido, hora: a.hora, tipo: a.tipo, aviso: a }));
 
   // Só o que a pessoa escolheu: missa, confissão ou adoração
   itens = itens.filter(h => h.tipo === tipoEscolhido);
@@ -90,7 +90,7 @@ function mostrarHorarios() {
     else grupos.push({ hora: h.hora, itens: [h] });
   });
 
-  const nomesAviso = { cancelada: "Cancelada", especial: "Horário especial", extra: "Missa extra" };
+  const nomesAviso = { cancelada: "Cancelada", especial: "Horário especial", extra: "Missa extra", confirmada: "Confirmada" };
   const lista = document.getElementById("lista");
   lista.innerHTML = "";
   grupos.forEach(g => {
@@ -107,7 +107,7 @@ function mostrarHorarios() {
       // Só mostra o tipo quando não é missa (confissão, adoração)
       let marcas = "";
       if (h === proxima) marcas += '<span class="marca proxima">Próxima</span>';
-      if (h.semanas || h.diaDoMes) marcas += '<span class="selo-mes">Não é toda semana</span>';
+      if ((h.semanas || h.diaDoMes) && !h.aviso) marcas += '<span class="selo-mes">Não é toda semana</span>';
       if (h.aviso) marcas += '<span class="marca ' + h.aviso.aviso + '">' + nomesAviso[h.aviso.aviso] + "</span>";
 
       let notas = "";
